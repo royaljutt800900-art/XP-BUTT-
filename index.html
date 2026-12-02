@@ -1,55 +1,1460 @@
-<!doctype html>
-<html lang="ur" dir="rtl">
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>XP BUTT — اکاؤنٹ</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script defer src="script.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>XP BUTT | VIP Arena</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#f8f4e9;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 15% 5%,#33230c,transparent 38%);
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:16px 5%;border-bottom:1px solid #ffffff20;
+ background:#0c0c0c;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.logo{
+ border:1px solid #e8b84b;color:#e8b84b;
+ padding:10px 13px;font-size:23px;
+}
+.brand small{display:block;font-size:8px;color:#999;margin-top:4px}
+button{cursor:pointer;font-weight:bold;letter-spacing:1px}
+.gold{
+ background:linear-gradient(110deg,#bd8527,#f6d982);
+ color:#15110a;border:0;padding:14px;width:100%;
+ margin-top:12px;font-weight:900;
+}
+.gold:disabled{opacity:.45;cursor:not-allowed}
+.outline{
+ background:transparent;border:1px solid #a47b35;
+ color:#e8b84b;padding:10px 14px;
+}
+main{width:min(1150px,92%);margin:35px auto;min-height:75vh}
+#auth{
+ display:grid;grid-template-columns:1fr 400px;
+ gap:8%;align-items:center;padding:55px 0;
+}
+.hero small,.eyebrow{color:#e8b84b;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(52px,7vw,85px);line-height:.9;margin:22px 0}
+em{color:#e8b84b;font-style:normal}
+.hero p{color:#aaa;line-height:1.8}
+.panel{
+ background:linear-gradient(145deg,#1d1d1d,#101010);
+ border:1px solid #71572b;padding:27px;
+ box-shadow:0 20px 60px #000;
+}
+.tabs{display:flex;border-bottom:1px solid #ffffff22;margin-bottom:20px}
+.tabs button{
+ flex:1;background:none;color:#888;border:0;
+ padding:13px;font-size:11px;
+}
+.tabs .active{color:#e8b84b;border-bottom:2px solid #e8b84b}
+label{
+ display:block;color:#aaa;font-size:10px;
+ letter-spacing:1px;margin:14px 0;
+}
+input{
+ display:block;width:100%;padding:13px;margin-top:7px;
+ background:#090909;color:white;border:1px solid #444;
+ outline:none;
+}
+input:focus{border-color:#e8b84b}
+.message{font-size:12px;color:#e8c979;line-height:1.7;min-height:18px}
+.hint{font-size:10px;color:#999;line-height:1.7}
+.welcome{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:35px 0;border-bottom:1px solid #ffffff22;gap:20px;
+}
+.welcome h1{font-size:clamp(32px,5vw,53px);margin:12px 0}
+.wallet{
+ background:#1c170e;border:1px solid #8a692f;
+ padding:18px 23px;color:#aaa;font-size:10px;letter-spacing:2px;
+ min-width:190px;
+}
+.wallet strong{display:block;color:#e8b84b;font-size:32px;margin-top:9px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:35px 0 18px;
+}
+.heading h2{font-size:26px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#151515;border:1px solid #423522}
+.banner{
+ height:145px;background:linear-gradient(130deg,#3b2b10,#151515);
+ position:relative;display:grid;place-items:center;
+ color:#c99b43;font-size:27px;overflow:hidden;
+}
+.banner img{width:100%;height:100%;object-fit:cover;position:absolute}
+.banner span{
+ position:absolute;top:10px;left:10px;
+ background:#193322;color:#80e0a7;padding:6px;font-size:9px;
+}
+.card-body{padding:16px}
+.meta{font-size:9px;color:#e8b84b;letter-spacing:2px}
+.card h3{font-size:21px;margin:10px 0}
+.desc{color:#999;font-size:11px;line-height:1.6;min-height:35px}
+.facts{
+ display:flex;justify-content:space-between;
+ border-top:1px solid #ffffff20;padding-top:12px;
+ color:#999;font-size:9px;line-height:1.8;
+}
+.facts b{color:white;font-size:12px}
+.joined{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.joined-card{
+ background:#151515;border:1px solid #71572b;padding:17px;
+}
+.joined-card h3{margin:0 0 8px}
+.room{
+ background:#080808;border:1px solid #604a26;
+ padding:12px;color:#e8c979;font-size:11px;
+ line-height:1.9;margin-top:12px;overflow-wrap:anywhere;
+}
+.empty{
+ padding:23px;border:1px dashed #6d542b;
+ color:#999;text-align:center;grid-column:1/-1;
+}
+footer{
+ border-top:1px solid #ffffff20;padding:20px;
+ text-align:center;color:#777;font-size:9px;letter-spacing:1px;
+}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ #auth{grid-template-columns:1fr;gap:28px;padding:25px 0}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ main{width:calc(100% - 28px)}
+ .cards,.joined{grid-template-columns:1fr}
+ .welcome{align-items:stretch;flex-direction:column}
+ .hero h1{font-size:58px}
+ .panel{padding:20px}
+ .heading h2{font-size:21px}
+}
+</style>
 </head>
+
 <body>
-  <main class="wrap">
-    <header class="brand">
-      <div class="logo">XP</div>
-      <div><h1>XP BUTT</h1><p>Free Fire Tournament Platform</p></div>
-    </header>
 
-    <section class="panel" id="auth-panel">
-      <div class="tabs">
-        <button id="show-login" class="tab active" type="button">لاگ اِن</button>
-        <button id="show-signup" class="tab" type="button">نیا اکاؤنٹ</button>
-      </div>
+<header>
+ <div class="brand">
+  <div class="logo">XP</div>
+  <div>XP BUTT<small>VIP TOURNAMENT ARENA</small></div>
+ </div>
+ <button id="logoutBtn" class="outline" hidden>LOG OUT</button>
+</header>
 
-      <form id="login-form">
-        <h2>اپنے اکاؤنٹ میں داخل ہوں</h2>
-        <label>ای میل<input id="login-email" type="email" autocomplete="email" required></label>
-        <label>پاس ورڈ<input id="login-password" type="password" autocomplete="current-password" required></label>
-        <button class="primary" type="submit">لاگ اِن کریں</button>
-      </form>
+<main>
 
-      <form id="signup-form" hidden>
-        <h2>نیا اکاؤنٹ بنائیں</h2>
-        <label>آپ کا نام<input id="signup-name" type="text" maxlength="60" required></label>
-        <label>یوزرنیم<input id="signup-username" type="text" minlength="3" maxlength="24" required></label>
-        <label>ای میل<input id="signup-email" type="email" autocomplete="email" required></label>
-        <label>موبائل نمبر<input id="signup-phone" type="tel" placeholder="03XXXXXXXXX" required></label>
-        <label>پاس ورڈ<input id="signup-password" type="password" minlength="8" autocomplete="new-password" required></label>
-        <button class="primary" type="submit">اکاؤنٹ بنائیں</button>
-        <p class="hint">اس ابتدائی ورژن میں موبائل نمبر محفوظ ہوگا، لیکن SMS OTP سے تصدیق نہیں ہوگی۔</p>
-      </form>
-      <p id="message" role="status" aria-live="polite"></p>
-    </section>
+<!-- LOGIN / SIGNUP -->
+<section id="auth">
 
-    <section class="panel" id="user-panel" hidden>
-      <h2 id="welcome">خوش آمدید!</h2>
-      <p>آپ کا XP BUTT اکاؤنٹ Supabase سے کنیکٹ ہو گیا ہے۔</p>
-      <div class="profile-line"><span>یوزرنیم:</span><strong id="profile-username">—</strong></div>
-      <div class="profile-line"><span>ای میل:</span><strong id="profile-email">—</strong></div>
-      <button class="secondary" id="logout" type="button">لاگ آؤٹ</button>
-    </section>
+ <div class="hero">
+  <small>THE BATTLE STARTS HERE</small>
+  <h1>PLAY LIKE A<br><em>CHAMPION.</em></h1>
+  <p>Enter the arena. Join tournaments. Climb the leaderboard. Your next victory starts here.</p>
+ </div>
 
-    <footer>XP BUTT ایک آزاد کمیونٹی پلیٹ فارم ہے، Garena سے سرکاری طور پر وابستہ نہیں۔</footer>
-  </main>
+ <div class="panel">
+  <div class="tabs">
+   <button id="loginTab" class="active">LOGIN</button>
+   <button id="signupTab">CREATE ACCOUNT</button>
+  </div>
+
+  <form id="loginForm">
+   <label>EMAIL
+    <input id="loginEmail" type="email" required>
+   </label>
+   <label>PASSWORD
+    <input id="loginPassword" type="password" required>
+   </label>
+   <button class="gold" type="submit">ENTER ARENA ↗</button>
+  </form>
+
+  <form id="signupForm" hidden>
+   <label>PLAYER NAME
+    <input id="fullName" type="text" maxlength="60" required>
+   </label>
+   <label>USERNAME
+    <input id="username" type="text" minlength="3" maxlength="24" required>
+   </label>
+   <label>EMAIL
+    <input id="signupEmail" type="email" required>
+   </label>
+   <label>MOBILE NUMBER
+    <input id="phone" type="tel" required>
+   </label>
+   <label>PASSWORD
+    <input id="signupPassword" type="password" minlength="8" required>
+   </label>
+   <button class="gold" type="submit">CREATE ACCOUNT ↗</button>
+   <p class="hint">Mobile number is saved but is not verified by SMS OTP.</p>
+  </form>
+
+  <p id="authMessage" class="message"></p>
+ </div>
+</section>
+
+
+<!-- PLAYER DASHBOARD -->
+<section id="dashboard" hidden>
+
+ <div class="welcome">
+  <div>
+   <div class="eyebrow">PLAYER CONTROL CENTER</div>
+   <h1>WELCOME, <em id="playerName">PLAYER</em></h1>
+   <p style="color:#999">Your arena. Your mission. Your next win.</p>
+  </div>
+
+  <div class="wallet">
+   YOUR COIN BALANCE
+   <strong>◈ <span id="coinBalance">0</span></strong>
+  </div>
+ </div>
+
+ <div class="heading">
+  <h2>AVAILABLE <em>TOURNAMENTS</em></h2>
+  <button id="refreshBtn" class="outline">REFRESH</button>
+ </div>
+
+ <div id="tournamentList" class="cards">
+  <div class="empty">Loading tournaments...</div>
+ </div>
+
+ <div class="heading">
+  <h2>MY <em>TOURNAMENTS</em></h2>
+ </div>
+
+ <div id="joinedList" class="joined">
+  <div class="empty">Your joined matches will appear here.</div>
+ </div>
+
+ <p id="dashboardMessage" class="message"></p>
+
+</section>
+</main>
+
+<footer>
+ XP BUTT © 2026 · INDEPENDENT COMMUNITY PLATFORM · NOT AFFILIATED WITH GARENA
+</footer>
+
+
+<script>
+// ==========================================
+// SUPABASE CONNECTION
+// ==========================================
+
+const SUPABASE_URL =
+"https://ljzztepqucuhpctfyqtr.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_qHym_iB7sauKpmLDOa3b-g_r8mnhYOE";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let currentUser = null;
+let joinedIds = new Set();
+
+const $ = id => document.getElementById(id);
+
+function showMessage(element, text, error=false){
+ element.textContent = text || "";
+ element.style.color = error ? "#ff8888" : "#e8c979";
+}
+
+
+// ==========================================
+// LOGIN / SIGNUP TABS
+// ==========================================
+
+function switchTab(login){
+ $("loginForm").hidden = !login;
+ $("signupForm").hidden = login;
+
+ $("loginTab").classList.toggle("active",login);
+ $("signupTab").classList.toggle("active",!login);
+
+ showMessage($("authMessage"),"");
+}
+
+$("loginTab").onclick = () => switchTab(true);
+$("signupTab").onclick = () => switchTab(false);
+
+
+// ==========================================
+// SIGNUP
+// ==========================================
+
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ showMessage($("authMessage"),"Creating account...");
+
+ const username = $("username").value.trim().toLowerCase();
+
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){
+  showMessage(
+   $("authMessage"),
+   "Username must use 3-24 lowercase letters, numbers or underscore.",
+   true
+  );
+  return;
+ }
+
+ const {data,error} = await db.auth.signUp({
+  email:$("signupEmail").value.trim(),
+  password:$("signupPassword").value,
+  options:{
+   data:{
+    full_name:$("fullName").value.trim(),
+    username:username,
+    phone:$("phone").value.trim()
+   }
+  }
+ });
+
+ if(error){
+  showMessage($("authMessage"),error.message,true);
+  return;
+ }
+
+ if(data.session){
+  currentUser = data.user;
+  await openDashboard();
+ }else{
+  showMessage(
+   $("authMessage"),
+   "Account created. Check your email if email confirmation is enabled. Otherwise login now."
+  );
+ }
+});
+
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ showMessage($("authMessage"),"Signing in...");
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+
+ if(error){
+  showMessage($("authMessage"),error.message,true);
+  return;
+ }
+
+ currentUser = data.user;
+ await openDashboard();
+});
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+$("logoutBtn").onclick = async()=>{
+ const {error} = await db.auth.signOut();
+
+ if(error){
+  showMessage($("dashboardMessage"),error.message,true);
+  return;
+ }
+
+ currentUser = null;
+ $("dashboard").hidden = true;
+ $("auth").hidden = false;
+ $("logoutBtn").hidden = true;
+
+ switchTab(true);
+};
+
+
+// ==========================================
+// OPEN DASHBOARD
+// ==========================================
+
+async function openDashboard(){
+ $("auth").hidden = true;
+ $("dashboard").hidden = false;
+ $("logoutBtn").hidden = false;
+
+ await refreshDashboard();
+}
+
+
+// ==========================================
+// DATE FORMAT
+// ==========================================
+
+function formatDate(value){
+ if(!value) return "TBA";
+
+ const date = new Date(value);
+
+ if(Number.isNaN(date.getTime())) return "TBA";
+
+ return date.toLocaleString();
+}
+
+
+// ==========================================
+// LOAD PLAYER PROFILE AND TOURNAMENTS
+// ==========================================
+
+async function refreshDashboard(){
+
+ if(!currentUser) return;
+
+ showMessage($("dashboardMessage"),"Loading dashboard...");
+
+ const {data:profile,error:profileError} = await db
+  .from("profiles")
+  .select("full_name,username,coins")
+  .eq("id",currentUser.id)
+  .single();
+
+ if(profileError){
+  showMessage(
+   $("dashboardMessage"),
+   "Profile error. Please run the SQL setup first. " + profileError.message,
+   true
+  );
+  return;
+ }
+
+ $("playerName").textContent =
+  (profile.username || profile.full_name || "PLAYER").toUpperCase();
+
+ $("coinBalance").textContent =
+  Number(profile.coins || 0).toLocaleString();
+
+
+ // Load published tournaments
+
+ const {data:tournaments,error:tournamentError} = await db
+  .from("tournaments")
+  .select("*")
+  .eq("is_published",true)
+  .order("start_at",{ascending:true});
+
+ if(tournamentError){
+  showMessage($("dashboardMessage"),tournamentError.message,true);
+  return;
+ }
+
+
+ // Load own joined tournaments
+
+ const {data:joined,error:joinedError} = await db
+  .from("participants")
+  .select("tournament_id,joined_at")
+  .eq("user_id",currentUser.id);
+
+ if(joinedError){
+  showMessage($("dashboardMessage"),joinedError.message,true);
+  return;
+ }
+
+ joinedIds = new Set((joined || []).map(x=>x.tournament_id));
+
+ renderTournaments(tournaments || []);
+ await renderJoined(joined || []);
+
+ showMessage($("dashboardMessage"),"");
+}
+
+
+// ==========================================
+// RENDER TOURNAMENT CARDS
+// ==========================================
+
+function renderTournaments(items){
+
+ const host = $("tournamentList");
+ host.replaceChildren();
+
+ if(!items.length){
+  host.innerHTML =
+   '<div class="empty">No published tournaments yet.</div>';
+  return;
+ }
+
+ for(const t of items){
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const banner = document.createElement("div");
+  banner.className = "banner";
+
+  if(t.banner_url){
+   const img = document.createElement("img");
+   img.src = t.banner_url;
+   img.alt = "Tournament banner";
+   img.onerror = ()=>img.remove();
+   banner.append(img);
+  }else{
+   banner.textContent = "XP ARENA";
+  }
+
+  const status = document.createElement("span");
+  status.textContent = "OPEN";
+  banner.append(status);
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+   (t.team_type || "solo").toUpperCase() +
+   " · " +
+   (Number(t.entry_fee) === 0 ? "FREE ENTRY" : t.entry_fee + " COINS");
+
+  const title = document.createElement("h3");
+  title.textContent = t.title;
+
+  const desc = document.createElement("p");
+  desc.className = "desc";
+  desc.textContent = t.description || "Join the battle and compete for victory.";
+
+  const facts = document.createElement("div");
+  facts.className = "facts";
+
+  const prize = document.createElement("span");
+  prize.innerHTML = "PRIZE<br>";
+  const prizeB = document.createElement("b");
+  prizeB.textContent = t.prize_text || "TBA";
+  prize.append(prizeB);
+
+  const start = document.createElement("span");
+  start.innerHTML = "START<br>";
+  const startB = document.createElement("b");
+  startB.textContent = formatDate(t.start_at);
+  start.append(startB);
+
+  const slots = document.createElement("span");
+  slots.innerHTML = "SLOTS<br>";
+  const slotsB = document.createElement("b");
+  slotsB.textContent = t.max_slots || "OPEN";
+  slots.append(slotsB);
+
+  facts.append(prize,start,slots);
+
+  const button = document.createElement("button");
+  button.className = "gold";
+  button.textContent = "JOIN TOURNAMENT ↗";
+  button.dataset.tournamentId = t.id;
+
+  if(joinedIds.has(t.id)){
+   button.textContent = "ALREADY JOINED";
+   button.disabled = true;
+  }
+
+  body.append(meta,title,desc,facts,button);
+  card.append(banner,body);
+  host.append(card);
+ }
+}
+
+
+// ==========================================
+// JOIN TOURNAMENT
+// ==========================================
+
+$("tournamentList").addEventListener("click",async e=>{
+
+ const button = e.target.closest("[data-tournament-id]");
+
+ if(!button || !currentUser) return;
+
+ button.disabled = true;
+ button.textContent = "JOINING...";
+
+ showMessage($("dashboardMessage"),"Processing tournament entry...");
+
+ const {data,error} = await db.rpc(
+  "join_tournament",
+  {
+   p_tournament_id:button.dataset.tournamentId
+  }
+ );
+
+ if(error){
+  showMessage($("dashboardMessage"),error.message,true);
+ }else{
+  showMessage(
+   $("dashboardMessage"),
+   data?.message || "Tournament joined successfully!"
+  );
+ }
+
+ await refreshDashboard();
+});
+
+
+// ==========================================
+// SHOW JOINED TOURNAMENTS AND ROOM DETAILS
+// ==========================================
+
+async function renderJoined(rows){
+
+ const host = $("joinedList");
+ host.replaceChildren();
+
+ if(!rows.length){
+  host.innerHTML =
+   '<div class="empty">You have not joined any tournament yet.</div>';
+  return;
+ }
+
+ const ids = rows.map(x=>x.tournament_id);
+
+ const [tournamentResult,roomResult] = await Promise.all([
+
+  db.from("tournaments")
+   .select("id,title,start_at")
+   .in("id",ids),
+
+  db.from("tournament_rooms")
+   .select("tournament_id,room_id,room_password")
+   .in("tournament_id",ids)
+
+ ]);
+
+ if(tournamentResult.error || roomResult.error){
+  showMessage(
+   $("dashboardMessage"),
+   "Could not load room information. " +
+   (roomResult.error?.message || tournamentResult.error?.message),
+   true
+  );
+  return;
+ }
+
+ const tournamentMap = new Map(
+  (tournamentResult.data || []).map(t=>[t.id,t])
+ );
+
+ const roomMap = new Map(
+  (roomResult.data || []).map(r=>[r.tournament_id,r])
+ );
+
+ for(const row of rows){
+
+  const tournament = tournamentMap.get(row.tournament_id);
+  if(!tournament) continue;
+
+  const card = document.createElement("article");
+  card.className = "joined-card";
+
+  const title = document.createElement("h3");
+  title.textContent = tournament.title;
+
+  const date = document.createElement("p");
+  date.style.color = "#999";
+  date.textContent = "START: " + formatDate(tournament.start_at);
+
+  const roomBox = document.createElement("div");
+  roomBox.className = "room";
+
+  const room = roomMap.get(row.tournament_id);
+
+  if(room){
+   roomBox.textContent =
+    "ROOM ID: " + (room.room_id || "Not announced") +
+    " | PASSWORD: " + (room.room_password || "Not announced");
+  }else{
+   roomBox.textContent =
+    "Room details will appear here when the organizer publishes them.";
+  }
+
+  card.append(title,date,roomBox);
+  host.append(card);
+ }
+}
+
+
+// ==========================================
+// REFRESH BUTTON
+// ==========================================
+
+$("refreshBtn").onclick = refreshDashboard;
+
+
+// ==========================================
+// RESTORE LOGIN SESSION
+// ==========================================
+
+db.auth.onAuthStateChange((_event,session)=>{
+
+ if(session?.user){
+  currentUser = session.user;
+  setTimeout(()=>openDashboard(),0);
+ }else{
+  currentUser = null;
+  $("dashboard").hidden = true;
+  $("auth").hidden = false;
+  $("logoutBtn").hidden = true;
+ }
+});
+
+(async()=>{
+ const {data} = await db.auth.getSession();
+
+ if(data.session?.user){
+  currentUser = data.session.user;
+  await openDashboard();
+ }
+})();
+
+</script>
 </body>
-</html>
+</html><!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>XP BUTT | VIP Arena</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#080808;color:#f8f4e9;
+ font-family:Arial,sans-serif;min-height:100vh;
+ background-image:radial-gradient(ellipse at 15% 5%,#33230c,transparent 38%);
+}
+header{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:16px 5%;border-bottom:1px solid #ffffff20;
+ background:#0c0c0c;
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}
+.logo{
+ border:1px solid #e8b84b;color:#e8b84b;
+ padding:10px 13px;font-size:23px;
+}
+.brand small{display:block;font-size:8px;color:#999;margin-top:4px}
+button{cursor:pointer;font-weight:bold;letter-spacing:1px}
+.gold{
+ background:linear-gradient(110deg,#bd8527,#f6d982);
+ color:#15110a;border:0;padding:14px;width:100%;
+ margin-top:12px;font-weight:900;
+}
+.gold:disabled{opacity:.45;cursor:not-allowed}
+.outline{
+ background:transparent;border:1px solid #a47b35;
+ color:#e8b84b;padding:10px 14px;
+}
+main{width:min(1150px,92%);margin:35px auto;min-height:75vh}
+#auth{
+ display:grid;grid-template-columns:1fr 400px;
+ gap:8%;align-items:center;padding:55px 0;
+}
+.hero small,.eyebrow{color:#e8b84b;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(52px,7vw,85px);line-height:.9;margin:22px 0}
+em{color:#e8b84b;font-style:normal}
+.hero p{color:#aaa;line-height:1.8}
+.panel{
+ background:linear-gradient(145deg,#1d1d1d,#101010);
+ border:1px solid #71572b;padding:27px;
+ box-shadow:0 20px 60px #000;
+}
+.tabs{display:flex;border-bottom:1px solid #ffffff22;margin-bottom:20px}
+.tabs button{
+ flex:1;background:none;color:#888;border:0;
+ padding:13px;font-size:11px;
+}
+.tabs .active{color:#e8b84b;border-bottom:2px solid #e8b84b}
+label{
+ display:block;color:#aaa;font-size:10px;
+ letter-spacing:1px;margin:14px 0;
+}
+input{
+ display:block;width:100%;padding:13px;margin-top:7px;
+ background:#090909;color:white;border:1px solid #444;
+ outline:none;
+}
+input:focus{border-color:#e8b84b}
+.message{font-size:12px;color:#e8c979;line-height:1.7;min-height:18px}
+.hint{font-size:10px;color:#999;line-height:1.7}
+.welcome{
+ display:flex;justify-content:space-between;align-items:center;
+ padding:35px 0;border-bottom:1px solid #ffffff22;gap:20px;
+}
+.welcome h1{font-size:clamp(32px,5vw,53px);margin:12px 0}
+.wallet{
+ background:#1c170e;border:1px solid #8a692f;
+ padding:18px 23px;color:#aaa;font-size:10px;letter-spacing:2px;
+ min-width:190px;
+}
+.wallet strong{display:block;color:#e8b84b;font-size:32px;margin-top:9px}
+.heading{
+ display:flex;justify-content:space-between;
+ align-items:center;margin:35px 0 18px;
+}
+.heading h2{font-size:26px;margin:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.card{background:#151515;border:1px solid #423522}
+.banner{
+ height:145px;background:linear-gradient(130deg,#3b2b10,#151515);
+ position:relative;display:grid;place-items:center;
+ color:#c99b43;font-size:27px;overflow:hidden;
+}
+.banner img{width:100%;height:100%;object-fit:cover;position:absolute}
+.banner span{
+ position:absolute;top:10px;left:10px;
+ background:#193322;color:#80e0a7;padding:6px;font-size:9px;
+}
+.card-body{padding:16px}
+.meta{font-size:9px;color:#e8b84b;letter-spacing:2px}
+.card h3{font-size:21px;margin:10px 0}
+.desc{color:#999;font-size:11px;line-height:1.6;min-height:35px}
+.facts{
+ display:flex;justify-content:space-between;
+ border-top:1px solid #ffffff20;padding-top:12px;
+ color:#999;font-size:9px;line-height:1.8;
+}
+.facts b{color:white;font-size:12px}
+.joined{
+ display:grid;grid-template-columns:repeat(2,1fr);gap:12px;
+}
+.joined-card{
+ background:#151515;border:1px solid #71572b;padding:17px;
+}
+.joined-card h3{margin:0 0 8px}
+.room{
+ background:#080808;border:1px solid #604a26;
+ padding:12px;color:#e8c979;font-size:11px;
+ line-height:1.9;margin-top:12px;overflow-wrap:anywhere;
+}
+.empty{
+ padding:23px;border:1px dashed #6d542b;
+ color:#999;text-align:center;grid-column:1/-1;
+}
+footer{
+ border-top:1px solid #ffffff20;padding:20px;
+ text-align:center;color:#777;font-size:9px;letter-spacing:1px;
+}
+[hidden]{display:none!important}
+@media(max-width:800px){
+ #auth{grid-template-columns:1fr;gap:28px;padding:25px 0}
+ .cards{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:560px){
+ main{width:calc(100% - 28px)}
+ .cards,.joined{grid-template-columns:1fr}
+ .welcome{align-items:stretch;flex-direction:column}
+ .hero h1{font-size:58px}
+ .panel{padding:20px}
+ .heading h2{font-size:21px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="brand">
+  <div class="logo">XP</div>
+  <div>XP BUTT<small>VIP TOURNAMENT ARENA</small></div>
+ </div>
+ <button id="logoutBtn" class="outline" hidden>LOG OUT</button>
+</header>
+
+<main>
+
+<!-- LOGIN / SIGNUP -->
+<section id="auth">
+
+ <div class="hero">
+  <small>THE BATTLE STARTS HERE</small>
+  <h1>PLAY LIKE A<br><em>CHAMPION.</em></h1>
+  <p>Enter the arena. Join tournaments. Climb the leaderboard. Your next victory starts here.</p>
+ </div>
+
+ <div class="panel">
+  <div class="tabs">
+   <button id="loginTab" class="active">LOGIN</button>
+   <button id="signupTab">CREATE ACCOUNT</button>
+  </div>
+
+  <form id="loginForm">
+   <label>EMAIL
+    <input id="loginEmail" type="email" required>
+   </label>
+   <label>PASSWORD
+    <input id="loginPassword" type="password" required>
+   </label>
+   <button class="gold" type="submit">ENTER ARENA ↗</button>
+  </form>
+
+  <form id="signupForm" hidden>
+   <label>PLAYER NAME
+    <input id="fullName" type="text" maxlength="60" required>
+   </label>
+   <label>USERNAME
+    <input id="username" type="text" minlength="3" maxlength="24" required>
+   </label>
+   <label>EMAIL
+    <input id="signupEmail" type="email" required>
+   </label>
+   <label>MOBILE NUMBER
+    <input id="phone" type="tel" required>
+   </label>
+   <label>PASSWORD
+    <input id="signupPassword" type="password" minlength="8" required>
+   </label>
+   <button class="gold" type="submit">CREATE ACCOUNT ↗</button>
+   <p class="hint">Mobile number is saved but is not verified by SMS OTP.</p>
+  </form>
+
+  <p id="authMessage" class="message"></p>
+ </div>
+</section>
+
+
+<!-- PLAYER DASHBOARD -->
+<section id="dashboard" hidden>
+
+ <div class="welcome">
+  <div>
+   <div class="eyebrow">PLAYER CONTROL CENTER</div>
+   <h1>WELCOME, <em id="playerName">PLAYER</em></h1>
+   <p style="color:#999">Your arena. Your mission. Your next win.</p>
+  </div>
+
+  <div class="wallet">
+   YOUR COIN BALANCE
+   <strong>◈ <span id="coinBalance">0</span></strong>
+  </div>
+ </div>
+
+ <div class="heading">
+  <h2>AVAILABLE <em>TOURNAMENTS</em></h2>
+  <button id="refreshBtn" class="outline">REFRESH</button>
+ </div>
+
+ <div id="tournamentList" class="cards">
+  <div class="empty">Loading tournaments...</div>
+ </div>
+
+ <div class="heading">
+  <h2>MY <em>TOURNAMENTS</em></h2>
+ </div>
+
+ <div id="joinedList" class="joined">
+  <div class="empty">Your joined matches will appear here.</div>
+ </div>
+
+ <p id="dashboardMessage" class="message"></p>
+
+</section>
+</main>
+
+<footer>
+ XP BUTT © 2026 · INDEPENDENT COMMUNITY PLATFORM · NOT AFFILIATED WITH GARENA
+</footer>
+
+
+<script>
+// ==========================================
+// SUPABASE CONNECTION
+// ==========================================
+
+const SUPABASE_URL =
+"https://ljzztepqucuhpctfyqtr.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_qHym_iB7sauKpmLDOa3b-g_r8mnhYOE";
+
+const db = window.supabase.createClient(
+ SUPABASE_URL,
+ SUPABASE_KEY
+);
+
+let currentUser = null;
+let joinedIds = new Set();
+
+const $ = id => document.getElementById(id);
+
+function showMessage(element, text, error=false){
+ element.textContent = text || "";
+ element.style.color = error ? "#ff8888" : "#e8c979";
+}
+
+
+// ==========================================
+// LOGIN / SIGNUP TABS
+// ==========================================
+
+function switchTab(login){
+ $("loginForm").hidden = !login;
+ $("signupForm").hidden = login;
+
+ $("loginTab").classList.toggle("active",login);
+ $("signupTab").classList.toggle("active",!login);
+
+ showMessage($("authMessage"),"");
+}
+
+$("loginTab").onclick = () => switchTab(true);
+$("signupTab").onclick = () => switchTab(false);
+
+
+// ==========================================
+// SIGNUP
+// ==========================================
+
+$("signupForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ showMessage($("authMessage"),"Creating account...");
+
+ const username = $("username").value.trim().toLowerCase();
+
+ if(!/^[a-z0-9_]{3,24}$/.test(username)){
+  showMessage(
+   $("authMessage"),
+   "Username must use 3-24 lowercase letters, numbers or underscore.",
+   true
+  );
+  return;
+ }
+
+ const {data,error} = await db.auth.signUp({
+  email:$("signupEmail").value.trim(),
+  password:$("signupPassword").value,
+  options:{
+   data:{
+    full_name:$("fullName").value.trim(),
+    username:username,
+    phone:$("phone").value.trim()
+   }
+  }
+ });
+
+ if(error){
+  showMessage($("authMessage"),error.message,true);
+  return;
+ }
+
+ if(data.session){
+  currentUser = data.user;
+  await openDashboard();
+ }else{
+  showMessage(
+   $("authMessage"),
+   "Account created. Check your email if email confirmation is enabled. Otherwise login now."
+  );
+ }
+});
+
+
+// ==========================================
+// LOGIN
+// ==========================================
+
+$("loginForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+
+ showMessage($("authMessage"),"Signing in...");
+
+ const {data,error} = await db.auth.signInWithPassword({
+  email:$("loginEmail").value.trim(),
+  password:$("loginPassword").value
+ });
+
+ if(error){
+  showMessage($("authMessage"),error.message,true);
+  return;
+ }
+
+ currentUser = data.user;
+ await openDashboard();
+});
+
+
+// ==========================================
+// LOGOUT
+// ==========================================
+
+$("logoutBtn").onclick = async()=>{
+ const {error} = await db.auth.signOut();
+
+ if(error){
+  showMessage($("dashboardMessage"),error.message,true);
+  return;
+ }
+
+ currentUser = null;
+ $("dashboard").hidden = true;
+ $("auth").hidden = false;
+ $("logoutBtn").hidden = true;
+
+ switchTab(true);
+};
+
+
+// ==========================================
+// OPEN DASHBOARD
+// ==========================================
+
+async function openDashboard(){
+ $("auth").hidden = true;
+ $("dashboard").hidden = false;
+ $("logoutBtn").hidden = false;
+
+ await refreshDashboard();
+}
+
+
+// ==========================================
+// DATE FORMAT
+// ==========================================
+
+function formatDate(value){
+ if(!value) return "TBA";
+
+ const date = new Date(value);
+
+ if(Number.isNaN(date.getTime())) return "TBA";
+
+ return date.toLocaleString();
+}
+
+
+// ==========================================
+// LOAD PLAYER PROFILE AND TOURNAMENTS
+// ==========================================
+
+async function refreshDashboard(){
+
+ if(!currentUser) return;
+
+ showMessage($("dashboardMessage"),"Loading dashboard...");
+
+ const {data:profile,error:profileError} = await db
+  .from("profiles")
+  .select("full_name,username,coins")
+  .eq("id",currentUser.id)
+  .single();
+
+ if(profileError){
+  showMessage(
+   $("dashboardMessage"),
+   "Profile error. Please run the SQL setup first. " + profileError.message,
+   true
+  );
+  return;
+ }
+
+ $("playerName").textContent =
+  (profile.username || profile.full_name || "PLAYER").toUpperCase();
+
+ $("coinBalance").textContent =
+  Number(profile.coins || 0).toLocaleString();
+
+
+ // Load published tournaments
+
+ const {data:tournaments,error:tournamentError} = await db
+  .from("tournaments")
+  .select("*")
+  .eq("is_published",true)
+  .order("start_at",{ascending:true});
+
+ if(tournamentError){
+  showMessage($("dashboardMessage"),tournamentError.message,true);
+  return;
+ }
+
+
+ // Load own joined tournaments
+
+ const {data:joined,error:joinedError} = await db
+  .from("participants")
+  .select("tournament_id,joined_at")
+  .eq("user_id",currentUser.id);
+
+ if(joinedError){
+  showMessage($("dashboardMessage"),joinedError.message,true);
+  return;
+ }
+
+ joinedIds = new Set((joined || []).map(x=>x.tournament_id));
+
+ renderTournaments(tournaments || []);
+ await renderJoined(joined || []);
+
+ showMessage($("dashboardMessage"),"");
+}
+
+
+// ==========================================
+// RENDER TOURNAMENT CARDS
+// ==========================================
+
+function renderTournaments(items){
+
+ const host = $("tournamentList");
+ host.replaceChildren();
+
+ if(!items.length){
+  host.innerHTML =
+   '<div class="empty">No published tournaments yet.</div>';
+  return;
+ }
+
+ for(const t of items){
+
+  const card = document.createElement("article");
+  card.className = "card";
+
+  const banner = document.createElement("div");
+  banner.className = "banner";
+
+  if(t.banner_url){
+   const img = document.createElement("img");
+   img.src = t.banner_url;
+   img.alt = "Tournament banner";
+   img.onerror = ()=>img.remove();
+   banner.append(img);
+  }else{
+   banner.textContent = "XP ARENA";
+  }
+
+  const status = document.createElement("span");
+  status.textContent = "OPEN";
+  banner.append(status);
+
+  const body = document.createElement("div");
+  body.className = "card-body";
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  meta.textContent =
+   (t.team_type || "solo").toUpperCase() +
+   " · " +
+   (Number(t.entry_fee) === 0 ? "FREE ENTRY" : t.entry_fee + " COINS");
+
+  const title = document.createElement("h3");
+  title.textContent = t.title;
+
+  const desc = document.createElement("p");
+  desc.className = "desc";
+  desc.textContent = t.description || "Join the battle and compete for victory.";
+
+  const facts = document.createElement("div");
+  facts.className = "facts";
+
+  const prize = document.createElement("span");
+  prize.innerHTML = "PRIZE<br>";
+  const prizeB = document.createElement("b");
+  prizeB.textContent = t.prize_text || "TBA";
+  prize.append(prizeB);
+
+  const start = document.createElement("span");
+  start.innerHTML = "START<br>";
+  const startB = document.createElement("b");
+  startB.textContent = formatDate(t.start_at);
+  start.append(startB);
+
+  const slots = document.createElement("span");
+  slots.innerHTML = "SLOTS<br>";
+  const slotsB = document.createElement("b");
+  slotsB.textContent = t.max_slots || "OPEN";
+  slots.append(slotsB);
+
+  facts.append(prize,start,slots);
+
+  const button = document.createElement("button");
+  button.className = "gold";
+  button.textContent = "JOIN TOURNAMENT ↗";
+  button.dataset.tournamentId = t.id;
+
+  if(joinedIds.has(t.id)){
+   button.textContent = "ALREADY JOINED";
+   button.disabled = true;
+  }
+
+  body.append(meta,title,desc,facts,button);
+  card.append(banner,body);
+  host.append(card);
+ }
+}
+
+
+// ==========================================
+// JOIN TOURNAMENT
+// ==========================================
+
+$("tournamentList").addEventListener("click",async e=>{
+
+ const button = e.target.closest("[data-tournament-id]");
+
+ if(!button || !currentUser) return;
+
+ button.disabled = true;
+ button.textContent = "JOINING...";
+
+ showMessage($("dashboardMessage"),"Processing tournament entry...");
+
+ const {data,error} = await db.rpc(
+  "join_tournament",
+  {
+   p_tournament_id:button.dataset.tournamentId
+  }
+ );
+
+ if(error){
+  showMessage($("dashboardMessage"),error.message,true);
+ }else{
+  showMessage(
+   $("dashboardMessage"),
+   data?.message || "Tournament joined successfully!"
+  );
+ }
+
+ await refreshDashboard();
+});
+
+
+// ==========================================
+// SHOW JOINED TOURNAMENTS AND ROOM DETAILS
+// ==========================================
+
+async function renderJoined(rows){
+
+ const host = $("joinedList");
+ host.replaceChildren();
+
+ if(!rows.length){
+  host.innerHTML =
+   '<div class="empty">You have not joined any tournament yet.</div>';
+  return;
+ }
+
+ const ids = rows.map(x=>x.tournament_id);
+
+ const [tournamentResult,roomResult] = await Promise.all([
+
+  db.from("tournaments")
+   .select("id,title,start_at")
+   .in("id",ids),
+
+  db.from("tournament_rooms")
+   .select("tournament_id,room_id,room_password")
+   .in("tournament_id",ids)
+
+ ]);
+
+ if(tournamentResult.error || roomResult.error){
+  showMessage(
+   $("dashboardMessage"),
+   "Could not load room information. " +
+   (roomResult.error?.message || tournamentResult.error?.message),
+   true
+  );
+  return;
+ }
+
+ const tournamentMap = new Map(
+  (tournamentResult.data || []).map(t=>[t.id,t])
+ );
+
+ const roomMap = new Map(
+  (roomResult.data || []).map(r=>[r.tournament_id,r])
+ );
+
+ for(const row of rows){
+
+  const tournament = tournamentMap.get(row.tournament_id);
+  if(!tournament) continue;
+
+  const card = document.createElement("article");
+  card.className = "joined-card";
+
+  const title = document.createElement("h3");
+  title.textContent = tournament.title;
+
+  const date = document.createElement("p");
+  date.style.color = "#999";
+  date.textContent = "START: " + formatDate(tournament.start_at);
+
+  const roomBox = document.createElement("div");
+  roomBox.className = "room";
+
+  const room = roomMap.get(row.tournament_id);
+
+  if(room){
+   roomBox.textContent =
+    "ROOM ID: " + (room.room_id || "Not announced") +
+    " | PASSWORD: " + (room.room_password || "Not announced");
+  }else{
+   roomBox.textContent =
+    "Room details will appear here when the organizer publishes them.";
+  }
+
+  card.append(title,date,roomBox);
+  host.append(card);
+ }
+}
+
+
+// ==========================================
+// REFRESH BUTTON
+// ==========================================
+
+$("refreshBtn").onclick = refreshDashboard;
+
+
+// ==========================================
+// RESTORE LOGIN SESSION
+// ==========================================
+
+db.auth.onAuthStateChange((_event,session)=>{
+
+ if(session?.user){
+  currentUser = session.user;
+  setTimeout(()=>openDashboard(),0);
+ }else{
+  currentUser = null;
+  $("dashboard").hidden = true;
+  $("auth").hidden = false;
+  $("logoutBtn").hidden = true;
+ }
+});
+
+(async()=>{
+ const {data} = await db.auth.getSession();
+
+ if(data.session?.user){
+  currentUser = data.session.user;
+  await openDashboard();
+ }
+})();
+
+</script>
+</body>
+</html
