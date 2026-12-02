@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>XP BUTT — اکاؤنٹ</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <main class="wrap">
+    <header class="brand">
+      <div class="logo">XP</div>
+      <div><h1>XP BUTT</h1><p>Free Fire Tournament Platform</p></div>
+    </header>
+
+    <section class="panel" id="auth-panel">
+      <div class="tabs">
+        <button id="show-login" class="tab active" type="button">لاگ اِن</button>
+        <button id="show-signup" class="tab" type="button">نیا اکاؤنٹ</button>
+      </div>
+
+      <form id="login-form">
+        <h2>اپنے اکاؤنٹ میں داخل ہوں</h2>
+        <label>ای میل<input id="login-email" type="email" autocomplete="email" required></label>
+        <label>پاس ورڈ<input id="login-password" type="password" autocomplete="current-password" required></label>
+        <button class="primary" type="submit">لاگ اِن کریں</button>
+      </form>
+
+      <form id="signup-form" hidden>
+        <h2>نیا اکاؤنٹ بنائیں</h2>
+        <label>آپ کا نام<input id="signup-name" type="text" maxlength="60" required></label>
+        <label>یوزرنیم<input id="signup-username" type="text" minlength="3" maxlength="24" required></label>
+        <label>ای میل<input id="signup-email" type="email" autocomplete="email" required></label>
+        <label>موبائل نمبر<input id="signup-phone" type="tel" placeholder="03XXXXXXXXX" required></label>
+        <label>پاس ورڈ<input id="signup-password" type="password" minlength="8" autocomplete="new-password" required></label>
+        <button class="primary" type="submit">اکاؤنٹ بنائیں</button>
+        <p class="hint">اس ابتدائی ورژن میں موبائل نمبر محفوظ ہوگا، لیکن SMS OTP سے تصدیق نہیں ہوگی۔</p>
+      </form>
+      <p id="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="panel" id="user-panel" hidden>
+      <h2 id="welcome">خوش آمدید!</h2>
+      <p>آپ کا XP BUTT اکاؤنٹ Supabase سے کنیکٹ ہو گیا ہے۔</p>
+      <div class="profile-line"><span>یوزرنیم:</span><strong id="profile-username">—</strong></div>
+      <div class="profile-line"><span>ای میل:</span><strong id="profile-email">—</strong></div>
+      <button class="secondary" id="logout" type="button">لاگ آؤٹ</button>
+    </section>
+
+    <footer>XP BUTT ایک آزاد کمیونٹی پلیٹ فارم ہے، Garena سے سرکاری طور پر وابستہ نہیں۔</footer>
+  </main>
+</body>
+</html>
